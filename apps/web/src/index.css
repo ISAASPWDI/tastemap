@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/source-serif-4';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens semánticos: los componentes usan bg-surface, text-ink, etc.
+ * El modo oscuro solo redefine las variables; ningún componente necesita `dark:`.
+ */
+:root {
+  --surface: #ffffff;
+  --canvas: #faf8f4;
+  --muted: #f3f0ea;
+  --line: #e7e2d9;
+  --ink: #1d1c1a;
+  --ink-soft: #6b665e;
+  --ink-faint: #b3ada3;
+  --brand: #3f6b45;
+  --brand-ink: #ffffff;
+  --brand-soft: #e6eee4;
+  --amber: #d9a24a;
+  --highlight: #fbf3e6;
+  --highlight-line: #efd9b8;
+}
+
+.dark {
+  --surface: #1b1d1b;
+  --canvas: #141614;
+  --muted: #252825;
+  --line: #2f332f;
+  --ink: #f1efe9;
+  --ink-soft: #a7a49c;
+  --ink-faint: #5f5c56;
+  --brand: #7fae84;
+  --brand-ink: #10180f;
+  --brand-soft: #243024;
+  --amber: #e2b062;
+  --highlight: #2a2620;
+  --highlight-line: #4a3f2e;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+
+  --color-surface: var(--surface);
+  --color-canvas: var(--canvas);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-amber: var(--amber);
+  --color-highlight: var(--highlight);
+  --color-highlight-line: var(--highlight-line);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    color-scheme: light;
+  }
+
+  .dark body {
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your personal restaurant map, ranked head-to-head." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Tastemap</title>
+    <script>
+      // Aplica el tema antes del primer pintado para evitar el parpadeo claro→oscuro.
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('tastemap-theme') || 'null');
+          var theme = saved && saved.state && saved.state.theme;
+          if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
