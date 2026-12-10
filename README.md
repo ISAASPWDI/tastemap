@@ -159,7 +159,7 @@ tastemap/
 El proyecto se construye por secciones; cada una es un incremento funcional y probado.
 
 - [x] **1. Base:** monorepo, contratos y algoritmo de ranking con tests, esqueleto web y modo oscuro
-- [ ] **2. Modo invitado:** lista clasificada, pestañas, filtros por cocina, búsqueda y datos de ejemplo
+- [x] **2. Modo invitado:** lista clasificada, pestañas, filtros por cocina, búsqueda y datos de ejemplo
 - [ ] **3. Mapa:** pines numerados, leyenda y sincronización entre mapa y lista
 - [ ] **4. Agregar y clasificar:** alta de lugares, comparación head-to-head, deshacer
 - [ ] **5. API base:** NestJS, base de datos, migraciones, seguridad
